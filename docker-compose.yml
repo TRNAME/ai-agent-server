@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # AI Agent 服务
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000
+    volumes:
+      - ./data:/app/data
+      - ./sessions.json:/app/sessions.json
+    depends_on:
+      - chroma
+    restart: unless-stopped
+
+  # Chroma 向量数据库
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma-data:/chroma/chroma
+    restart: unless-stopped
+
+volumes:
+  chroma-data:

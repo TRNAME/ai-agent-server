@@ -1,0 +1,20 @@
+{
+  "name": "ai-agent-server",
+  "version": "1.0.0",
+  "description": "本地智能客服服务",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/ollama": "^0.1.0",
+    "chromadb": "^3.4.3",
+    "express": "^4.18.2",
+    "langchain": "^0.3.0"
+  },
+  "author": "TRNAME",
+  "license": ""
+}
